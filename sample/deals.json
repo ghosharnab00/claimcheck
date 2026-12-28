@@ -29,7 +29,7 @@
   "note": "",
   "private": {
    "name": "Northwind Labs",
-   "avoma": null,
+   "recording": null,
    "src": "synthetic"
   }
  },
@@ -55,7 +55,7 @@
   "note": "",
   "private": {
    "name": "Contoso Robotics",
-   "avoma": null,
+   "recording": null,
    "src": "synthetic"
   }
  },
@@ -81,7 +81,7 @@
   "note": "",
   "private": {
    "name": "Fabrikam Freight",
-   "avoma": null,
+   "recording": null,
    "src": "synthetic"
   }
  },
@@ -113,7 +113,7 @@
   "note": "",
   "private": {
    "name": "Tailspin Studio",
-   "avoma": null,
+   "recording": null,
    "src": "synthetic"
   }
  },
@@ -145,7 +145,7 @@
   "note": "",
   "private": {
    "name": "Wingtip Foods",
-   "avoma": null,
+   "recording": null,
    "src": "synthetic"
   }
  },
@@ -172,7 +172,7 @@
   "note": "",
   "private": {
    "name": "Adventure Works Co",
-   "avoma": null,
+   "recording": null,
    "src": "synthetic"
   }
  },
@@ -197,7 +197,7 @@
   "note": "",
   "private": {
    "name": "Litware Systems",
-   "avoma": null,
+   "recording": null,
    "src": "synthetic"
   }
  },
@@ -221,7 +221,7 @@
   "note": "",
   "private": {
    "name": "Proseware Group",
-   "avoma": null,
+   "recording": null,
    "src": "synthetic"
   }
  }

@@ -54,9 +54,16 @@ Extraction rules when you turn Slack posts or call notes into this file:
 
 A lint violation is reported in `report.json` and `00-summary.md`. Fail your CI on a non-empty `lint` list.
 
-## 6. Staleness watch (`claimcheck/net.py`)
+## 6. Staleness watch (`claimcheck/watch.py`)
 
-With `snapshot` set in config, each run re-fetches every source page behind a gated fact (ignoring the cache), hashes the visible text and compares with the last run. CHANGED means recheck those facts before the next send.
+Config key `watch`: `{"cache": "cache", "store": "data/watch", "ignore": ["regex", ...]}`.
+
+- Each run fetches every source page fresh and fingerprints its visible text after dropping noise lines (copyright, cookie notices, "last updated", relative times, number-only lines, plus your `ignore` patterns).
+- Status per page: NEW (baseline), SAME, CHANGED, UNSTABLE (reads differently on every fetch, never flagged), UNREADABLE (never flagged).
+- A difference must hold on a second fetch before it counts as CHANGED.
+- A saved `quote` that is no longer on the page also counts as CHANGED.
+- A CHANGED page adds its dependants to `recheck.json`: facts (confidence capped below the gate), comparison rows (hidden from the shareable page) and old card lines (marked in the battlecard).
+- `confirm` clears items and accepts the page as it is, including quotes that no longer appear. Run again to rebuild.
 
 ## 7. What it does not do
 

@@ -1,6 +1,6 @@
 """Pipeline: facts + deals + current card -> audited battlecard and shareable comparison per competitor."""
-import json, os, sys
-from . import winloss, audit, render, registry, lint, net, guide, design
+import datetime, json, os, sys
+from . import winloss, audit, render, registry, lint, net, guide, design, watch
 
 def _load(p, default=None):
     return json.load(open(p)) if p and os.path.exists(p) else default
@@ -40,11 +40,33 @@ def run(cfg, base="."):
                     internal_only.append(f["id"])
                 f["own_sources"] = pub
     report = {"competitors": {}, "lint": [], "redactions": redactions, "own_claims_without_public_page": internal_only, "inconsistencies": audit.inconsistencies(cards), "coverage": registry.coverage(reg, deals, facts, cards)}
-    if cfg.get("snapshot"):
-        urls = sorted({s["url"] for cid in cfg["competitors"] for f in facts[cid]["facts"]
-                       if (f.get("confidence") or 0) >= gate for s in f["competitor_sources"]})
-        report["snapshot"] = net.snapshot(urls, os.path.join(base, cfg["snapshot"]["cache"]), os.path.join(base, cfg["snapshot"]["store"]))
     gpages = _load(P.get("guide_pages"), {}) if cfg["paths"].get("guide_pages") else {}
+    wcfg = cfg.get("watch")
+    if wcfg:
+        store = os.path.join(base, wcfg["store"])
+        today = cfg.get("today") or datetime.date.today().isoformat()
+        deps, quotes = watch.build_deps(cfg["competitors"], facts, gpages, cards, verdicts, gate)
+        state = watch.load_state(store)
+        if wcfg.get("fetch", True):
+            rep = watch.check(list(deps), os.path.join(base, wcfg["cache"]), store, quotes, wcfg.get("ignore"), today)
+            newly = watch.update_state(state, rep, deps, today)
+            report["watch"] = {"counts": {st: sum(1 for r in rep.values() if r["status"] == st) for st in {r["status"] for r in rep.values()}}, "newly_flagged": newly}
+            watch.save_state(state, store)
+            n_changed, n_wait = watch.write_report(os.path.join(out, "recheck.md"), rep, state, newly, today)
+            report["watch"]["changed_pages"], report["watch"]["waiting"] = n_changed, n_wait
+        fset, rset, lset = watch.flagged(state)
+        for cid in cfg["competitors"]:
+            for f in facts[cid]["facts"]:
+                if f["id"] in fset:
+                    f["confidence"] = min(f.get("confidence") or 0, gate - 1)
+                    f["confidence_note"] = "A source page changed. Recheck before use."
+                    f["needs_recheck"] = True
+            for r in (gpages.get(cid) or {}).get("features", []):
+                if (cid, r["feature"]) in rset:
+                    r["needs_recheck"] = True
+            for l in cards.get(cid, {}).get("lines", []):
+                if (cid, l["id"]) in lset:
+                    l["needs_recheck"] = True
     dcfg = cfg.get("design")
     theme = design.theme_from({"theme": {**cfg.get("theme", {}), "footer": cfg.get("theme", {}).get("footer", "")}}, base) if dcfg else None
     for cid in cfg["competitors"]:
@@ -56,9 +78,9 @@ def run(cfg, base="."):
                "questions": extras.get(cid, {}).get("questions"), "show_competitor_ahead": cfg.get("show_competitor_ahead", False)}
         if dcfg and cid in gpages:
             os.makedirs(os.path.join(out, "design"), exist_ok=True)
-            lead, watch = design.pick_lead_watch(ctx, gpages[cid], dcfg.get("feature_themes", {}))
+            lead, watch_for = design.pick_lead_watch(ctx, gpages[cid], dcfg.get("feature_themes", {}))
             cta = tuple(dcfg["cta"]) if dcfg.get("cta") else None
-            for kind, content in (("battlecard", design.battlecard_html(theme, ctx, gpages[cid], lead, watch)), ("comparison", design.comparison_html(theme, gpages[cid], cta))):
+            for kind, content in (("battlecard", design.battlecard_html(theme, ctx, gpages[cid], lead, watch_for)), ("comparison", design.comparison_html(theme, gpages[cid], cta))):
                 hp = os.path.join(out, "design", f"{cid}-{kind}.html")
                 open(hp, "w").write(content)
                 for v in lint.lint(content, cfg["lint"]["banned"], cfg["lint"].get("private", [])) if kind == "comparison" else []:
@@ -124,10 +146,39 @@ def summary(rep, cfg):
     return "\n".join(L) + "\n"
 
 
-if __name__ == "__main__":
-    cfgp = sys.argv[1]
-    r = run(json.load(open(cfgp)), os.path.dirname(os.path.abspath(cfgp)))
+def main(argv):
+    cmd = "run"
+    if argv and not argv[0].endswith(".json"):
+        cmd, argv = argv[0], argv[1:]
+    if not argv:
+        raise SystemExit("usage: python3 -m claimcheck [run|refresh|confirm|status] config.json [selector]")
+    cfgp = argv[0]
+    base = os.path.dirname(os.path.abspath(cfgp))
+    cfg = json.load(open(cfgp))
+    if cmd == "confirm":
+        gone = watch.confirm(os.path.join(base, cfg["watch"]["store"]), argv[1] if len(argv) > 1 else "all")
+        print(f"Confirmed {len(gone)} item(s)." + ("" if gone else " Nothing matched."))
+        for k in gone:
+            print("  ", k)
+        print("Run again to rebuild the pages with these claims restored.")
+        return 0
+    if cmd == "status":
+        st = watch.load_state(os.path.join(base, cfg["watch"]["store"]))
+        print(f"{len(st['items'])} claim(s) waiting for confirmation")
+        for k, it in st["items"].items():
+            print(f"  {k}  since {it['since']}")
+        return 0
+    r = run(cfg, base)
     print(json.dumps(r["competitors"], indent=1))
     print("lint violations:", len(r["lint"]))
     for x in r["lint"]:
         print("  ", x)
+    if "watch" in r:
+        w = r["watch"]
+        print(f"pages: {w['counts']}  changed this run: {w.get('changed_pages', 0)}  waiting for confirmation: {w.get('waiting', 0)}")
+        if cmd == "refresh" and w.get("waiting"):
+            return 3
+    return 0
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

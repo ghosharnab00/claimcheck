@@ -1,2 +1,3 @@
-import runpy
-runpy.run_module("claimcheck.pipeline", run_name="__main__")
+import sys
+from .pipeline import main
+sys.exit(main(sys.argv[1:]))

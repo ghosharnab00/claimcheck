@@ -106,6 +106,8 @@ def guide_comparison(page):
     h.append(f"<table><tr><th style='width:14%'>Feature</th><th style='width:27%'>{E(own)}</th><th style='width:27%'>{E(comp)}</th><th>How they differ</th></tr>")
     EDGE = {"own": (f"{own} goes further", "new"), "both": ("Both cover this", "keep"), "them": ("Different strengths", "hide")}
     for r in page["features"]:
+        if r.get("needs_recheck"):
+            continue
         def cell(t):
             lines = [x for x in (t or "").split("\n") if x.strip()]
             return "<br>".join(E(x) for x in lines)

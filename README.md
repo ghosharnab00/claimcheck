@@ -37,6 +37,24 @@ What the sample shows:
 - Win and loss themes counted from deal records, with buyer names kept out of every output
 - A lint pass that fails the run if a banned phrase, an em dash or a private name reaches an output
 
+## Keeping it current
+
+Claims go stale, so the engine watches its own sources.
+
+```
+python3 -m claimcheck refresh config.json    # re-read every source page, flag changes, rebuild the documents
+python3 -m claimcheck status config.json     # what is waiting for a person
+python3 -m claimcheck confirm config.json all   # after you have checked: restore the claims (or a competitor id, or one key)
+```
+
+What a refresh does:
+1. Re-reads every source page behind a claim and compares it with the saved copy. Footers, dates and counters are ignored, and a change has to show up on two fetches in a row.
+2. For each page that really changed, it puts the claims that rest on it on a recheck list: the fact, the comparison row, and any line of your old card that used it. It shows what was added and removed on the page, and whether a saved quote is gone.
+3. Those claims drop off the shareable comparison until someone confirms them. The internal battlecard keeps them, marked "Source changed: recheck before use".
+4. It writes `out/recheck.md` and exits with code 3 when anything is waiting.
+
+Nothing is rewritten for you. A quiet page change should never silently change what buyers read. Schedule it weekly with `examples/weekly-refresh/`.
+
 ## Pipeline
 
 | Stage | File | What it does |
@@ -48,7 +66,7 @@ What the sample shows:
 | Render | `claimcheck/render.py` | Builds the battlecard and the shareable comparison |
 | Lint | `claimcheck/lint.py` | Blocks banned phrases and private strings. Removes banned sentences from your own wording |
 | Learn | `claimcheck/guide.py` | Reads your own buyer's guide or comparison doc and learns the feature list, the wording, pros and cons and the questions you ask buyers, so output matches your house style |
-| Watch | `claimcheck/net.py` | Hashes every source page. The next run reports CHANGED pages, so you know which facts to recheck |
+| Watch | `claimcheck/watch.py` | Re-reads source pages, detects real changes, holds the affected claims until a person confirms them |
 
 Details, schemas and limits are in `docs/METHOD.md`.
 

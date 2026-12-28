@@ -92,20 +92,26 @@ def _cell(text):
 
 CHIP = {"own": "goes further", "both": "Both cover this", "them": "Different strengths"}
 
-def _counts(page):
+def _counts(page, skip_flagged=False):
     c = {"own": 0, "both": 0, "them": 0}
     for r in page["features"]:
+        if skip_flagged and r.get("needs_recheck"):
+            continue
         w = (r.get("edge") or {}).get("who")
         if w in c:
             c[w] += 1
     return c
 
-def _feature_table(t, page, own, comp, show_sources=True):
+def _feature_table(t, page, own, comp, show_sources=True, hide_flagged=False):
     h = [f"<div class='panel'><table><thead><tr><th style='width:15%'>Feature</th><th class='us' style='width:25%'>{E(own)}</th><th style='width:25%'>{E(comp)}</th><th>How they differ</th></tr></thead><tbody>"]
     for r in page["features"]:
+        if r.get("needs_recheck") and hide_flagged:
+            continue
         ed = r.get("edge") or {}
         who = ed.get("who")
         chip = f"<span class='chip {who}'>{E(own + ' goes further' if who == 'own' else CHIP.get(who, ''))}</span><br>" if who else ""
+        if r.get("needs_recheck"):
+            chip = "<span class='chip update'>Source changed: recheck before use</span><br>" + chip
         src = ""
         if show_sources and r.get("sources"):
             src = "<div class='src'>" + "".join(f"<a href='{E(u)}'>source {i + 1}</a>" for i, u in enumerate(r["sources"][:3])) + "</div>"
@@ -115,18 +121,20 @@ def _feature_table(t, page, own, comp, show_sources=True):
 
 def comparison_html(t, page, cta=None):
     own, comp = page["own"], page["name"]
-    n = _counts(page)
+    n = _counts(page, skip_flagged=True)
+    pending = [r["feature"] for r in page["features"] if r.get("needs_recheck")]
     b = [_top(t, comp, f"Feature comparison  |  {page['as_of_label']}")]
     b.append(f"<h1>{E(own)} vs {E(comp)}</h1><p class='sub'>{E(page['short_answer'])}</p><p class='disc'>{E(page['disclosure'])}</p>")
     b.append(f"<div class='stats'><div class='stat dark'><b>{n['own']}</b><span>features where {E(own)} goes further</span></div><div class='stat'><b>{n['both']}</b><span>features both cover</span></div><div class='stat'><b>{n['them']}</b><span>where {E(comp)} is different or stronger</span></div></div>")
-    own_feats = [r["feature"].split(" (")[0] for r in page["features"] if (r.get("edge") or {}).get("who") == "own"]
+    own_feats = [r["feature"].split(" (")[0] for r in page["features"] if (r.get("edge") or {}).get("who") == "own" and not r.get("needs_recheck")]
     if own_feats:
         b.append(f"<div class='tags'><em>{E(own)} goes further on</em>" + "".join(f"<span>{E(f)}</span>" for f in own_feats) + "</div>")
     b.append("<div class='label'>Feature by feature</div>")
     b.append(f"<p class='small' style='margin:-4px 0 10px'>{E(page['table_intro'])}</p>")
-    b.append(_feature_table(t, page, own, comp))
-    if page.get("not_compared"):
-        b.append(f"<p class='small'>Not compared yet: {E(', '.join(page['not_compared']))}.</p>")
+    b.append(_feature_table(t, page, own, comp, hide_flagged=True))
+    nc = list(page.get("not_compared", [])) + [f + " (being rechecked)" for f in pending]
+    if nc:
+        b.append(f"<p class='small'>Not compared yet: {E(', '.join(nc))}.</p>")
     b.append("<div class='label'>Pros and cons</div><div class='cols'>")
     for blk in (page["own_block"], page["their_block"]):
         b.append(f"<div class='card'><h3>{E(blk['name'])}</h3>")
@@ -189,6 +197,8 @@ def battlecard_html(t, ctx, page, lead, watch):
         b.append("<div class='label'>Old card: keep, fix or pull</div><div class='panel'><table><thead><tr><th style='width:11%'>Verdict</th><th style='width:34%'>Current line</th><th>What the checked facts say</th></tr></thead><tbody>")
         for a in ctx["audit"]:
             cls = {"KEEP": "keep", "UPDATE": "update", "HIDE": "hide"}.get(a["verdict"], "hide")
+            if a.get("needs_recheck"):
+                a = {**a, "why": "A source page changed since this was checked. Recheck before use. " + (a.get("why") or "")}
             rep = f"<div style='margin-top:4px'><b style='color:{t['navy']}'>Use instead:</b> {E(a['replacement'])}</div>" if a.get("replacement") else ""
             b.append(f"<tr><td><span class='chip {cls}'>{E(a['verdict'])}</span></td><td>{E(a['text'])}<div class='small'>{E(a.get('section', ''))}</div></td><td>{E(a.get('why', ''))}{rep}</td></tr>")
         b.append("</tbody></table></div>")

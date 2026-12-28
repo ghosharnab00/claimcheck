@@ -27,7 +27,19 @@ def run(cfg, base="."):
                 if gone:
                     f[key] = new
                     redactions.append({"fact": f["id"], "removed": gone})
-    report = {"competitors": {}, "lint": [], "redactions": redactions, "inconsistencies": audit.inconsistencies(cards), "coverage": registry.coverage(reg, deals, facts, cards)}
+    # Shareable pages must never link to internal files. Keep only own sources on public hosts.
+    hosts = cfg.get("own_public_hosts")
+    internal_only = []
+    if hosts:
+        from urllib.parse import urlparse
+        ok = lambda u: any(urlparse(u).netloc.lower().endswith(h) for h in hosts)
+        for cid in cfg["competitors"]:
+            for f in facts[cid]["facts"]:
+                pub = [x for x in f.get("own_sources", []) if ok(x["url"])]
+                if f.get("own_text") and not pub:
+                    internal_only.append(f["id"])
+                f["own_sources"] = pub
+    report = {"competitors": {}, "lint": [], "redactions": redactions, "own_claims_without_public_page": internal_only, "inconsistencies": audit.inconsistencies(cards), "coverage": registry.coverage(reg, deals, facts, cards)}
     if cfg.get("snapshot"):
         urls = sorted({s["url"] for cid in cfg["competitors"] for f in facts[cid]["facts"]
                        if (f.get("confidence") or 0) >= gate for s in f["competitor_sources"]})
@@ -70,6 +82,8 @@ def summary(rep, cfg):
         L.append(f"- {cid}: {r['gated_facts']} of {r['total_facts']} facts pass the gate; card lines {r['audit'] or 'none (new card)'}; {r['withheld_from_comparison']} rows withheld from the shareable comparison")
     L += ["", "## Inconsistencies inside the existing card sheet"]
     L += [f"- {i['topic']}: {', '.join(i['values'])} ({'; '.join(i['where'])})" for i in rep["inconsistencies"]] or ["- none"]
+    L += ["", "## Our own statements with no public page to link (fix before sharing outside)"]
+    L += [f"- {x}" for x in rep.get("own_claims_without_public_page", [])] or ["- none"]
     L += ["", "## House-rule redactions on our own wording"]
     L += [f"- {r['fact']}: removed \"{r['removed'][0][:90]}\"" for r in rep["redactions"]] or ["- none"]
     snap = rep.get("snapshot", {})

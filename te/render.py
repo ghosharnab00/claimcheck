@@ -49,7 +49,7 @@ def battlecard(ctx):
     h.append(f"<h2>Verified talking points</h2><div class=small>Competitor facts here passed the rule: confidence {gate} or more, two different pages.</div><table><tr><th style='width:20%'>Topic</th><th>{E(c['name'])}</th><th>{E(own)}</th><th style='width:12%'>Edge</th></tr>")
     for f in good:
         lab, cls = AHEAD.get(f.get("ahead"), ("", "hide"))
-        h.append(f"<tr><td>{E(f['topic'])}</td><td>{E(f['competitor_text'])}<div class=src>{_srcs(f['competitor_sources'])} [{f['confidence']}]</div></td><td>{E(f['own_text'])}</td><td><span class='chip {cls}'>{E(lab)}</span></td></tr>")
+        h.append(f"<tr><td>{E(f['topic'])}</td><td>{E(f['competitor_text'])}<div class=src>{_srcs(f['competitor_sources'])} [{f['confidence']}]</div></td><td>{E(f['own_text']) or '<span class=small>No approved wording yet</span>'}</td><td><span class='chip {cls}'>{E(lab)}</span></td></tr>")
     h.append("</table>")
     if ctx.get("audit"):
         h.append("<h2>Existing card: keep, fix or pull</h2><table><tr><th style='width:12%'>Verdict</th><th style='width:34%'>Current line</th><th>What the checked facts say</th></tr>")
@@ -74,6 +74,9 @@ def comparison(ctx):
     rows, withheld = [], 0
     for f in c["facts"]:
         if (f.get("confidence") or 0) < gate:
+            withheld += 1
+            continue
+        if not (f.get("own_text") or "").strip():
             withheld += 1
             continue
         if f.get("ahead") == "c" and not ctx.get("show_competitor_ahead"):

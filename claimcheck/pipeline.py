@@ -1,6 +1,6 @@
 """Pipeline: facts + deals + current card -> audited battlecard and shareable comparison per competitor."""
 import json, os, sys
-from . import winloss, audit, render, registry, lint, net, guide
+from . import winloss, audit, render, registry, lint, net, guide, design
 
 def _load(p, default=None):
     return json.load(open(p)) if p and os.path.exists(p) else default
@@ -44,6 +44,9 @@ def run(cfg, base="."):
         urls = sorted({s["url"] for cid in cfg["competitors"] for f in facts[cid]["facts"]
                        if (f.get("confidence") or 0) >= gate for s in f["competitor_sources"]})
         report["snapshot"] = net.snapshot(urls, os.path.join(base, cfg["snapshot"]["cache"]), os.path.join(base, cfg["snapshot"]["store"]))
+    gpages = _load(P.get("guide_pages"), {}) if cfg["paths"].get("guide_pages") else {}
+    dcfg = cfg.get("design")
+    theme = design.theme_from({"theme": {**cfg.get("theme", {}), "footer": cfg.get("theme", {}).get("footer", "")}}, base) if dcfg else None
     for cid in cfg["competitors"]:
         comp = facts[cid]
         lines = cards.get(cid, {}).get("lines", [])
@@ -51,6 +54,17 @@ def run(cfg, base="."):
         ctx = {"comp": comp, "own": cfg["own"], "as_of": cfg["as_of"], "gate": gate, "winloss": winloss.summarize(deals, cid),
                "banner": cfg.get("banner"), "rank": winloss.rank, "audit": merged, "do_not_say": extras.get(cid, {}).get("do_not_say"),
                "questions": extras.get(cid, {}).get("questions"), "show_competitor_ahead": cfg.get("show_competitor_ahead", False)}
+        if dcfg and cid in gpages:
+            os.makedirs(os.path.join(out, "design"), exist_ok=True)
+            lead, watch = design.pick_lead_watch(ctx, gpages[cid], dcfg.get("feature_themes", {}))
+            cta = tuple(dcfg["cta"]) if dcfg.get("cta") else None
+            for kind, content in (("battlecard", design.battlecard_html(theme, ctx, gpages[cid], lead, watch)), ("comparison", design.comparison_html(theme, gpages[cid], cta))):
+                hp = os.path.join(out, "design", f"{cid}-{kind}.html")
+                open(hp, "w").write(content)
+                for v in lint.lint(content, cfg["lint"]["banned"], cfg["lint"].get("private", [])) if kind == "comparison" else []:
+                    report["lint"].append((f"design/{cid}-{kind}", *v))
+                if dcfg.get("pdf", True):
+                    design.to_pdf(hp, hp[:-5] + ".pdf")
         bc = render.battlecard(ctx)
         cmp_html, withheld = render.comparison(ctx)
         for name, content in ((f"{cid}-battlecard.html", bc), (f"{cid}-comparison.html", cmp_html)):

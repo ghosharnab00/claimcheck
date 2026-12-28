@@ -8,7 +8,7 @@ def get(url, cache):
     os.makedirs(cache, exist_ok=True)
     p = _path(cache, url)
     if not os.path.exists(p):
-        subprocess.run(["curl", "-sL", "-m", "25", "-A", "Mozilla/5.0 (truth-engine; public pages only)", "-o", p, "-w", "%{http_code}", url],
+        subprocess.run(["curl", "-sL", "-m", "25", "-A", "Mozilla/5.0 (claimcheck; public pages only)", "-o", p, "-w", "%{http_code}", url],
                        capture_output=True)
     return open(p, errors="ignore").read() if os.path.exists(p) else ""
 

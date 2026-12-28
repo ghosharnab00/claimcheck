@@ -79,7 +79,7 @@ def run(cfg, base="."):
     return report
 
 def summary(rep, cfg):
-    L = [f"# Truth Engine run summary ({cfg['as_of']})", ""]
+    L = [f"# Claimcheck run summary ({cfg['as_of']})", ""]
     L.append("## Coverage: who shows up in deals versus what we hold")
     L.append("| Competitor | Lost to | Won against | Open | Checked facts | Card | Priority |")
     L.append("|---|---|---|---|---|---|---|")

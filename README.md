@@ -1,8 +1,8 @@
-# Truth Engine
+# Claimcheck
 
-Keep sales battlecards and comparison pages factually true.
+Check every claim before it reaches a battlecard or a comparison page.
 
-Most battlecards go stale in weeks. Competitors change pricing and packaging, and the lines your reps repeat stop being right. Truth Engine takes four inputs and returns two documents:
+Most battlecards go stale in weeks. Competitors change pricing and packaging, and the lines your reps repeat stop being right. Claimcheck takes four inputs and returns two documents:
 
 Inputs
 1. Competitor facts, each with a verbatim quote from two different public pages
@@ -23,7 +23,7 @@ A claim reaches the shareable page only if two different public pages carry the 
 Pure Python 3, no installs.
 
 ```
-python3 -m te sample/config.json
+python3 -m claimcheck sample/config.json
 open sample/out/jira-battlecard.html
 python3 -m unittest discover -s tests
 ```
@@ -41,13 +41,14 @@ What the sample shows:
 
 | Stage | File | What it does |
 |---|---|---|
-| Verify | `te/verify.py` | Fetches each source page and confirms the quote is on it. Scores VERIFIED_2SRC, CONFLICT, SINGLE_SRC or UNPROVEN |
-| Mine | `te/winloss.py` | Counts why you win and lose per competitor from structured deal records |
-| Cover | `te/registry.py` | Lists competitors seen in deals against what you hold, and finds new names |
-| Audit | `te/audit.py` | Matches old card lines to checked facts, applies verdicts, flags numbers that disagree across cards |
-| Render | `te/render.py` | Builds the battlecard and the shareable comparison |
-| Lint | `te/lint.py` | Blocks banned phrases and private strings. Removes banned sentences from your own wording |
-| Watch | `te/net.py` | Hashes every source page. The next run reports CHANGED pages, so you know which facts to recheck |
+| Verify | `claimcheck/verify.py` | Fetches each source page and confirms the quote is on it. Scores VERIFIED_2SRC, CONFLICT, SINGLE_SRC or UNPROVEN |
+| Mine | `claimcheck/winloss.py` | Counts why you win and lose per competitor from structured deal records |
+| Cover | `claimcheck/registry.py` | Lists competitors seen in deals against what you hold, and finds new names |
+| Audit | `claimcheck/audit.py` | Matches old card lines to checked facts, applies verdicts, flags numbers that disagree across cards |
+| Render | `claimcheck/render.py` | Builds the battlecard and the shareable comparison |
+| Lint | `claimcheck/lint.py` | Blocks banned phrases and private strings. Removes banned sentences from your own wording |
+| Learn | `claimcheck/guide.py` | Reads your own buyer's guide or comparison doc and learns the feature list, the wording, pros and cons and the questions you ask buyers, so output matches your house style |
+| Watch | `claimcheck/net.py` | Hashes every source page. The next run reports CHANGED pages, so you know which facts to recheck |
 
 Details, schemas and limits are in `docs/METHOD.md`.
 

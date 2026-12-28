@@ -1,6 +1,6 @@
 import json, os, re, sys, unittest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-from te import pipeline, lint, registry, winloss, audit
+from claimcheck import pipeline, lint, registry, winloss, audit
 
 BASE = os.path.join(os.path.dirname(__file__), "..", "sample")
 

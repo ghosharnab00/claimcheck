@@ -12,7 +12,7 @@ Confidence bands used in the sample and by the gate:
 
 The gate for anything shareable defaults to 90. Change it in config (`gate`).
 
-## 2. Verdicts on claims (`te/verify.py`)
+## 2. Verdicts on claims (`claimcheck/verify.py`)
 
 - VERIFIED_2SRC: two different pages support the claim
 - CONFLICT: two different pages contradict the claim (stale or wrong). The corrected wording is stored next to it
@@ -21,7 +21,7 @@ The gate for anything shareable defaults to 90. Change it in config (`gate`).
 
 Absence is not evidence. "The docs do not mention it" can never produce a verdict that a competitor lacks something.
 
-## 3. Deal records (`te/winloss.py`)
+## 3. Deal records (`claimcheck/winloss.py`)
 
 Schema (one object per deal):
 
@@ -38,14 +38,14 @@ private: {name, ...}            never rendered, used only by the lint
 Extraction rules when you turn Slack posts or call notes into this file:
 1. Remove the buyer's name from `reasons`. Keep the name in `private`
 2. Bucket deal sizes
-3. Tag themes from the fixed list in `te/winloss.py`, or let `tag()` suggest them
+3. Tag themes from the fixed list in `claimcheck/winloss.py`, or let `tag()` suggest them
 4. Quote what the buyer said, not what the rep concluded
 
-## 4. Card audit (`te/audit.py`)
+## 4. Card audit (`claimcheck/audit.py`)
 
 `worksheet()` lists, for every current card line, the three checked facts with the most word overlap. A reviewer then writes a verdict per line: KEEP, UPDATE (with replacement wording), or HIDE (no evidence, do not use). `apply()` merges verdicts and marks any line without one as NOT_REVIEWED. `inconsistencies()` flags the same noun with different numbers across lines ("100+ integrations" next to "200+ connectors").
 
-## 5. Output rules (`te/lint.py`)
+## 5. Output rules (`claimcheck/lint.py`)
 
 - No em dashes
 - Banned phrases (config `lint.banned`)
@@ -54,7 +54,7 @@ Extraction rules when you turn Slack posts or call notes into this file:
 
 A lint violation is reported in `report.json` and `00-summary.md`. Fail your CI on a non-empty `lint` list.
 
-## 6. Staleness watch (`te/net.py`)
+## 6. Staleness watch (`claimcheck/net.py`)
 
 With `snapshot` set in config, each run re-fetches every source page behind a gated fact (ignoring the cache), hashes the visible text and compares with the last run. CHANGED means recheck those facts before the next send.
 

@@ -62,6 +62,18 @@ def run(cfg, base="."):
             "total_facts": len(comp["facts"]), "withheld_from_comparison": withheld,
             "audit": {v: sum(1 for a in merged if a["verdict"] == v) for v in {a["verdict"] for a in merged}},
             "deals": {k: len(ctx["winloss"][k]) for k in ("won", "lost", "open")}}
+    if cfg["paths"].get("guide_pages"):
+        pages = _load(P["guide_pages"], {})
+        for cid, page in pages.items():
+            if cid not in cfg["competitors"]:
+                continue
+            content = render.guide_comparison(page)
+            v = lint.lint(content, cfg["lint"]["banned"], cfg["lint"].get("private", []))
+            name = f"{cid}-guide-comparison.html"
+            report["lint"] += [(name, *x) for x in v]
+            open(os.path.join(out, name), "w").write(content)
+            report.setdefault("guide_pages", {})[cid] = {"features": len(page["features"]), "not_compared": page.get("not_compared", []),
+                "cells_with_source_link": sum(1 for r in page["features"] if r.get("sources"))}
     json.dump(report, open(os.path.join(out, "report.json"), "w"), indent=1, default=str)
     open(os.path.join(out, "00-summary.md"), "w").write(summary(report, cfg))
     return report

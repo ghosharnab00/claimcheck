@@ -93,3 +93,49 @@ def comparison(ctx):
         h.append(f"<tr><td><b>{E(f['topic'])}</b><div><span class='chip {cls}'>{E(lab)}</span></div></td><td>{E(f['competitor_text'])}<div class=src>{_srcs(f['competitor_sources'])}</div></td><td>{E(f['own_text'])}<div class=src>{_srcs(f['own_sources'])}</div></td></tr>")
     h.append("</table>")
     return _page(f"{own} and {c['name']}", "".join(h)), withheld
+
+
+def guide_comparison(page):
+    """Comparison page in the house style learned from the team's own buyer's guides: short answer, one feature list,
+    plain yes/no wording, pros and cons, questions to ask vendors, a how-to-choose table, a disclosure line."""
+    own, comp, d = page["own"], page["name"], page["as_of_label"]
+    h = [f"<h1>{E(page['title'])}</h1><div class=sub>Checked in {E(d)}. {E(page.get('read_time', ''))}</div>"]
+    h.append(f"<h2>{E(page['short_answer_heading'])}</h2><p>{E(page['short_answer'])}</p><p class=small>{E(page['disclosure'])}</p>")
+    h.append(f"<h2>How do {E(own)} and {E(comp)} compare?</h2><p>{E(page['table_intro'])}</p>")
+    h.append(f"<table><tr><th style='width:18%'>Feature</th><th>{E(own)}</th><th>{E(comp)}</th></tr>")
+    for r in page["features"]:
+        def cell(t):
+            lines = [x for x in (t or "").split("\n") if x.strip()]
+            return "<br>".join(E(x) for x in lines)
+        src = ""
+        if r.get("sources"):
+            src = "<div class=src>" + " ".join(f'<a href="{E(u)}">source {i + 1}</a>' for i, u in enumerate(r["sources"][:3])) + "</div>"
+        h.append(f"<tr><td><b>{E(r['feature'])}</b></td><td>{cell(r['own'])}</td><td>{cell(r['theirs'])}{src}</td></tr>")
+    h.append("</table>")
+    if page.get("not_compared"):
+        h.append(f"<p class=small>Not compared yet: {E(', '.join(page['not_compared']))}.</p>")
+    for blk in (page["own_block"], page["their_block"]):
+        h.append(f"<h2>{E(blk['name'])}{(': ' + E(blk['tagline'])) if blk.get('tagline') else ''}</h2>")
+        if blk.get("intro"):
+            h.append(f"<p>{E(blk['intro'])}</p>")
+        if blk.get("built_for"):
+            h.append(f"<p><b>Built for:</b> {E(blk['built_for'])}</p>")
+        if blk.get("pros"):
+            h.append("<p><b>Pros</b></p><ul>" + "".join(f"<li>{E(x)}</li>" for x in blk["pros"]) + "</ul>")
+        if blk.get("cons"):
+            h.append("<p><b>Cons</b></p><ul>" + "".join(f"<li>{E(x)}</li>" for x in blk["cons"]) + "</ul>")
+        if blk.get("pricing"):
+            h.append(f"<p><b>Pricing:</b> {E(blk['pricing'])}</p>")
+        if blk.get("g2"):
+            h.append(f"<p><b>G2:</b> {E(blk['g2'])}</p>")
+    if page.get("questions"):
+        h.append("<h2>Questions to ask vendors</h2><ol>" + "".join(f"<li>{E(q)}</li>" for q in page["questions"]) + "</ol>")
+    if page.get("choose_rows"):
+        h.append(f"<h2>How do you choose?</h2><p>{E(page.get('choose_intro', ''))}</p><table>")
+        for i, r in enumerate(page["choose_rows"]):
+            tag = "th" if i == 0 else "td"
+            h.append("<tr>" + "".join(f"<{tag}>{E(c)}</{tag}>" for c in r) + "</tr>")
+        h.append("</table>")
+    if page.get("vendor_pages"):
+        h.append(f"<h2>Pages used for {E(comp)}</h2><ul class=src>" + "".join(f'<li><a href="{E(u)}">{E(u)}</a></li>' for u in page["vendor_pages"][:40]) + "</ul>")
+    return _page(page["title"], "".join(h))

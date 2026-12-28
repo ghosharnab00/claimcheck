@@ -1,6 +1,6 @@
 """Pipeline: facts + deals + current card -> audited battlecard and shareable comparison per competitor."""
 import json, os, sys
-from . import winloss, audit, render, registry, lint, net
+from . import winloss, audit, render, registry, lint, net, guide
 
 def _load(p, default=None):
     return json.load(open(p)) if p and os.path.exists(p) else default
@@ -67,6 +67,9 @@ def run(cfg, base="."):
         for cid, page in pages.items():
             if cid not in cfg["competitors"]:
                 continue
+            problems = guide.check_edges(page)
+            if problems:
+                raise SystemExit("Edge check failed:\n  " + "\n  ".join(problems))
             content = render.guide_comparison(page)
             v = lint.lint(content, cfg["lint"]["banned"], cfg["lint"].get("private", []))
             name = f"{cid}-guide-comparison.html"

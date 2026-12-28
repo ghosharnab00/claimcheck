@@ -1,6 +1,6 @@
 import json, os, re, sys, unittest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-from claimcheck import pipeline, lint, registry, winloss, audit
+from claimcheck import pipeline, lint, registry, winloss, audit, guide
 
 BASE = os.path.join(os.path.dirname(__file__), "..", "sample")
 
@@ -52,6 +52,20 @@ class T(unittest.TestCase):
     def test_inconsistency_check(self):
         cards = {"a": {"lines": [{"id": "1", "text": "100+ integrations"}]}, "b": {"lines": [{"id": "2", "text": "200+ connectors"}]}}
         self.assertEqual(len(audit.inconsistencies(cards)), 1)
+
+class EdgeCheck(unittest.TestCase):
+    def page(self, edge):
+        return {"name": "X", "features": [{"feature": "F", "own": "We do A and B", "theirs": "They do A. B is in beta", "edge": edge}]}
+
+    def test_verified_fragment_passes(self):
+        self.assertEqual(guide.check_edges(self.page({"who": "own", "text": "t", "because_them": "B is in beta"})), [])
+
+    def test_unbacked_advantage_fails(self):
+        self.assertTrue(guide.check_edges(self.page({"who": "own", "text": "They lack B"})))
+
+    def test_made_up_fragment_fails(self):
+        self.assertTrue(guide.check_edges(self.page({"who": "own", "text": "t", "because_them": "B is missing entirely"})))
+
 
 if __name__ == "__main__":
     unittest.main()

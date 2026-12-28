@@ -146,3 +146,23 @@ def best_sources(index, vendor_id, cell, min_score=0.5):
         if sc > best:
             best, urls = sc, u
     return (urls, best) if best >= min_score else ([], best)
+
+
+def check_edges(page):
+    """Every 'goes further' line must be backed by a verbatim fragment of the two cells shown beside it.
+    A gap is only claimed where the competitor's own cell says so (not documented, beta, add-on, separate product...)."""
+    bad = []
+    for r in page["features"]:
+        ed = r.get("edge")
+        if not ed:
+            continue
+        theirs, own = norm(r.get("theirs")), norm(r.get("own"))
+        ok_t = bool(ed.get("because_them")) and norm(ed["because_them"]) in theirs
+        ok_u = bool(ed.get("because_us")) and norm(ed["because_us"]) in own
+        if ed.get("who") == "own" and not (ok_t or ok_u):
+            bad.append(f"{page['name']} / {r['feature']}: no verified fragment for 'goes further'")
+        if ed.get("because_them") and not ok_t:
+            bad.append(f"{page['name']} / {r['feature']}: because_them not found in the competitor cell")
+        if ed.get("because_us") and not ok_u:
+            bad.append(f"{page['name']} / {r['feature']}: because_us not found in our cell")
+    return bad

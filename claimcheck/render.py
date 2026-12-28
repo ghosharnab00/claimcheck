@@ -102,7 +102,8 @@ def guide_comparison(page):
     h = [f"<h1>{E(page['title'])}</h1><div class=sub>Checked in {E(d)}. {E(page.get('read_time', ''))}</div>"]
     h.append(f"<h2>{E(page['short_answer_heading'])}</h2><p>{E(page['short_answer'])}</p><p class=small>{E(page['disclosure'])}</p>")
     h.append(f"<h2>How do {E(own)} and {E(comp)} compare?</h2><p>{E(page['table_intro'])}</p>")
-    h.append(f"<table><tr><th style='width:18%'>Feature</th><th>{E(own)}</th><th>{E(comp)}</th></tr>")
+    h.append(f"<table><tr><th style='width:14%'>Feature</th><th style='width:27%'>{E(own)}</th><th style='width:27%'>{E(comp)}</th><th>How they differ</th></tr>")
+    EDGE = {"own": (f"{own} goes further", "new"), "both": ("Both cover this", "keep"), "them": ("Different strengths", "hide")}
     for r in page["features"]:
         def cell(t):
             lines = [x for x in (t or "").split("\n") if x.strip()]
@@ -110,7 +111,10 @@ def guide_comparison(page):
         src = ""
         if r.get("sources"):
             src = "<div class=src>" + " ".join(f'<a href="{E(u)}">source {i + 1}</a>' for i, u in enumerate(r["sources"][:3])) + "</div>"
-        h.append(f"<tr><td><b>{E(r['feature'])}</b></td><td>{cell(r['own'])}</td><td>{cell(r['theirs'])}{src}</td></tr>")
+        ed = r.get("edge") or {}
+        lab, cls = EDGE.get(ed.get("who"), ("", "hide"))
+        diff = f"<span class='chip {cls}'>{E(lab)}</span><div>{E(ed.get('text', ''))}</div>" if ed else ""
+        h.append(f"<tr><td><b>{E(r['feature'])}</b></td><td>{cell(r['own'])}</td><td>{cell(r['theirs'])}{src}</td><td>{diff}</td></tr>")
     h.append("</table>")
     if page.get("not_compared"):
         h.append(f"<p class=small>Not compared yet: {E(', '.join(page['not_compared']))}.</p>")

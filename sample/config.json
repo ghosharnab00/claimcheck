@@ -15,7 +15,8 @@
   "card_current": "card_current.json",
   "card_audit": "card_audit.json",
   "extras": "extras.json",
-  "out": "out"
+  "out": "out",
+  "guide_pages": "guide-pages.json"
  },
  "lint": {
   "banned": [
@@ -28,5 +29,21 @@
   "free trial",
   "sandbox"
  ],
- "banner": "Sample output. Acme PM is a fictional product and every deal is invented. Statements about Jira, Asana and Linear come from their public pages, checked 2026-12-27."
+ "banner": "Sample output. Acme PM is a fictional product and every deal is invented. Statements about Jira, Asana and Linear come from their public pages, checked 2026-12-27.",
+ "theme": {
+  "name": "Acme PM",
+  "footer": "Sample, December 2026"
+ },
+ "design": {
+  "pdf": true,
+  "cta": [
+   "Check your own claims.",
+   "Claimcheck is free and open source."
+  ],
+  "feature_themes": {
+   "Free plan size": [
+    "pricing_cost"
+   ]
+  }
+ }
 }

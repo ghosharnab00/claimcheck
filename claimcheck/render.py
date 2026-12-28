@@ -100,7 +100,8 @@ def guide_comparison(page):
     plain yes/no wording, pros and cons, questions to ask vendors, a how-to-choose table, a disclosure line."""
     own, comp, d = page["own"], page["name"], page["as_of_label"]
     h = [f"<h1>{E(page['title'])}</h1><div class=sub>Checked in {E(d)}. {E(page.get('read_time', ''))}</div>"]
-    h.append(f"<h2>{E(page['short_answer_heading'])}</h2><p>{E(page['short_answer'])}</p><p class=small>{E(page['disclosure'])}</p>")
+    heading = page.get("short_answer_heading") or ("Which is the better fit, " + own + " or " + comp + "?")
+    h.append(f"<h2>{E(heading)}</h2><p>{E(page['short_answer'])}</p><p class=small>{E(page['disclosure'])}</p>")
     h.append(f"<h2>How do {E(own)} and {E(comp)} compare?</h2><p>{E(page['table_intro'])}</p>")
     h.append(f"<table><tr><th style='width:14%'>Feature</th><th style='width:27%'>{E(own)}</th><th style='width:27%'>{E(comp)}</th><th>How they differ</th></tr>")
     EDGE = {"own": (f"{own} goes further", "new"), "both": ("Both cover this", "keep"), "them": ("Different strengths", "hide")}

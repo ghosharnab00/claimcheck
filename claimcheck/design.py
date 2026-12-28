@@ -22,6 +22,7 @@ def css(t):
 * {{ box-sizing: border-box; }}
 html {{ -webkit-print-color-adjust: exact; print-color-adjust: exact; }}
 body {{ margin: 0; font: 400 11px/15px {t['font']}; color: {t['body']}; }}
+@media screen {{ body {{ max-width: 816px; margin: 0 auto; padding: 36px 40px 48px; }} }}
 .top {{ display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }}
 .brand {{ display: flex; align-items: center; gap: 12px; }}
 .brand img {{ height: {t['logo_height']}px; }}

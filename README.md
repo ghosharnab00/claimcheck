@@ -37,6 +37,16 @@ What the sample shows:
 - Win and loss themes counted from deal records, with buyer names kept out of every output
 - A lint pass that fails the run if a banned phrase, an em dash or a private name reaches an output
 
+## Use it as a Claude skill
+
+`SKILL.md` at the root makes this repo a skill. Install it by cloning the repo into your skills folder:
+
+```
+git clone https://github.com/ghosharnab00/claimcheck ~/.claude/skills/claimcheck
+```
+
+Then ask Claude to build or audit a battlecard. Start a project of your own with `python3 -m claimcheck init my-battlecards`. Keep that folder private.
+
 ## Keeping it current
 
 Claims go stale, so the engine watches its own sources.

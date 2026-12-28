@@ -146,12 +146,27 @@ def summary(rep, cfg):
     return "\n".join(L) + "\n"
 
 
+def init_project(dest):
+    """Copy the sample into a new folder to start a project of your own. Keep that folder private."""
+    import shutil
+    src = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "sample")
+    if os.path.exists(dest):
+        raise SystemExit(f"{dest} already exists. Pick a new folder.")
+    shutil.copytree(src, dest, ignore=shutil.ignore_patterns("out", "cache", "__pycache__", "source", "make_*.py", "guide-pages.json"))
+    print(f"Created {dest}. Next:")
+    print("  1. Edit config.json (own name, competitors, lint rules). Replace facts.json, deals.json, card_current.json with yours.")
+    print(f"  2. Run: PYTHONPATH={os.path.dirname(src)} python3 -m claimcheck {os.path.join(dest, 'config.json')}")
+    print("  3. Keep this folder out of any public repo: it will hold your real deals and cards.")
+    return 0
+
 def main(argv):
     cmd = "run"
     if argv and not argv[0].endswith(".json"):
         cmd, argv = argv[0], argv[1:]
+    if cmd == "init":
+        return init_project(argv[0] if argv else "my-claimcheck")
     if not argv:
-        raise SystemExit("usage: python3 -m claimcheck [run|refresh|confirm|status] config.json [selector]")
+        raise SystemExit("usage: python3 -m claimcheck [run|refresh|confirm|status] config.json [selector]  |  python3 -m claimcheck init NEW_FOLDER")
     cfgp = argv[0]
     base = os.path.dirname(os.path.abspath(cfgp))
     cfg = json.load(open(cfgp))

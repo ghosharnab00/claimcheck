@@ -1,0 +1,10 @@
+{
+ "jira": {
+  "do_not_say": [
+   "Jira's free plan has no automation. It includes 150 steps per subscription per month."
+  ],
+  "questions": [
+   "How many people will administer workflows?"
+  ]
+ }
+}

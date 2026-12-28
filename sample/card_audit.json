@@ -1,0 +1,38 @@
+{
+ "jira": {
+  "lines": [
+   {
+    "id": "J1",
+    "verdict": "UPDATE",
+    "why": "Outdated. The old rule-run model was replaced by automation steps.",
+    "replacement": "Jira's free plan includes 150 automation steps per subscription per month.",
+    "fact_ids": []
+   },
+   {
+    "id": "J2",
+    "verdict": "KEEP",
+    "why": "Two vendor pages agree.",
+    "replacement": "",
+    "fact_ids": []
+   },
+   {
+    "id": "J3",
+    "verdict": "HIDE",
+    "why": "An opinion with no source. Do not use.",
+    "replacement": "",
+    "fact_ids": []
+   }
+  ]
+ },
+ "asana": {
+  "lines": [
+   {
+    "id": "A1",
+    "verdict": "UPDATE",
+    "why": "Wrong today. The free plan is for one or two people.",
+    "replacement": "Asana's free plan is for one or two people, up to 2 users.",
+    "fact_ids": []
+   }
+  ]
+ }
+}

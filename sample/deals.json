@@ -1,0 +1,228 @@
+[
+ {
+  "id": "L01",
+  "month": "2026-06",
+  "outcome": "lost",
+  "size": "25-50k",
+  "competitors": [
+   "jira"
+  ],
+  "also_evaluated": [],
+  "reasons": [
+   {
+    "text": "Buyer already ran the vendor's issue tracker for engineering and wanted one system.",
+    "themes": [
+     "integration_lift"
+    ]
+   },
+   {
+    "text": "Admin controls and audit logs were seen as deeper.",
+    "themes": [
+     "trust_relationship"
+    ]
+   }
+  ],
+  "liked": [
+   "Buyer said setup was faster and the interface was cleaner."
+  ],
+  "pains": [],
+  "note": "",
+  "private": {
+   "name": "Northwind Labs",
+   "avoma": null,
+   "src": "synthetic"
+  }
+ },
+ {
+  "id": "L02",
+  "month": "2026-05",
+  "outcome": "lost",
+  "size": "<25k",
+  "competitors": [
+   "linear"
+  ],
+  "also_evaluated": [],
+  "reasons": [
+   {
+    "text": "Buyer preferred keyboard-first speed in daily use.",
+    "themes": [
+     "ui_usability"
+    ]
+   }
+  ],
+  "liked": [],
+  "pains": [],
+  "note": "",
+  "private": {
+   "name": "Contoso Robotics",
+   "avoma": null,
+   "src": "synthetic"
+  }
+ },
+ {
+  "id": "L03",
+  "month": "2026-03",
+  "outcome": "lost",
+  "size": "50-100k",
+  "competitors": [
+   "jira"
+  ],
+  "also_evaluated": [],
+  "reasons": [
+   {
+    "text": "Needed a marketplace add-on that only the incumbent had.",
+    "themes": [
+     "marketplace"
+    ]
+   }
+  ],
+  "liked": [],
+  "pains": [],
+  "note": "",
+  "private": {
+   "name": "Fabrikam Freight",
+   "avoma": null,
+   "src": "synthetic"
+  }
+ },
+ {
+  "id": "W01",
+  "month": "2026-09",
+  "outcome": "won",
+  "size": "25-50k",
+  "competitors": [
+   "jira"
+  ],
+  "also_evaluated": [],
+  "reasons": [
+   {
+    "text": "Small team did not want to administer a heavy tool.",
+    "themes": [
+     "ui_usability"
+    ]
+   },
+   {
+    "text": "Free plan covered the whole team.",
+    "themes": [
+     "pricing_cost"
+    ]
+   }
+  ],
+  "liked": [],
+  "pains": [],
+  "note": "",
+  "private": {
+   "name": "Tailspin Studio",
+   "avoma": null,
+   "src": "synthetic"
+  }
+ },
+ {
+  "id": "W02",
+  "month": "2026-08",
+  "outcome": "won",
+  "size": "<25k",
+  "competitors": [
+   "asana"
+  ],
+  "also_evaluated": [],
+  "reasons": [
+   {
+    "text": "Needed more than two users on the free tier.",
+    "themes": [
+     "pricing_cost"
+    ]
+   },
+   {
+    "text": "Wanted engineering and non-engineering work in one place.",
+    "themes": [
+     "flexibility"
+    ]
+   }
+  ],
+  "liked": [],
+  "pains": [],
+  "note": "",
+  "private": {
+   "name": "Wingtip Foods",
+   "avoma": null,
+   "src": "synthetic"
+  }
+ },
+ {
+  "id": "W03",
+  "month": "2026-07",
+  "outcome": "won",
+  "size": "25-50k",
+  "competitors": [
+   "asana",
+   "linear"
+  ],
+  "also_evaluated": [],
+  "reasons": [
+   {
+    "text": "Intake routing matched how their support team works.",
+    "themes": [
+     "flexibility"
+    ]
+   }
+  ],
+  "liked": [],
+  "pains": [],
+  "note": "",
+  "private": {
+   "name": "Adventure Works Co",
+   "avoma": null,
+   "src": "synthetic"
+  }
+ },
+ {
+  "id": "O1",
+  "month": "2026-12",
+  "outcome": "open",
+  "size": "unknown",
+  "competitors": [
+   "linear",
+   "jira"
+  ],
+  "also_evaluated": [],
+  "reasons": [],
+  "liked": [],
+  "pains": [
+   {
+    "competitor": "jira",
+    "text": "Admin team spends days a quarter tuning workflows."
+   }
+  ],
+  "note": "",
+  "private": {
+   "name": "Litware Systems",
+   "avoma": null,
+   "src": "synthetic"
+  }
+ },
+ {
+  "id": "O2",
+  "month": "2026-12",
+  "outcome": "open",
+  "size": "unknown",
+  "competitors": [
+   "asana"
+  ],
+  "also_evaluated": [],
+  "reasons": [],
+  "liked": [],
+  "pains": [
+   {
+    "competitor": "asana",
+    "text": "Buyer was surprised the free plan stops at two users."
+   }
+  ],
+  "note": "",
+  "private": {
+   "name": "Proseware Group",
+   "avoma": null,
+   "src": "synthetic"
+  }
+ }
+]

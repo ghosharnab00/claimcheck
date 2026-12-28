@@ -1,0 +1,9 @@
+cache/
+**/cache/
+*.private.json
+private/
+data/
+out/
+sample/out/
+__pycache__/
+.DS_Store

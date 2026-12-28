@@ -1,0 +1,22 @@
+{
+ "jira": {
+  "name": "Jira",
+  "aliases": [],
+  "in_tool": true
+ },
+ "asana": {
+  "name": "Asana",
+  "aliases": [],
+  "in_tool": true
+ },
+ "linear": {
+  "name": "Linear",
+  "aliases": [],
+  "in_tool": true
+ },
+ "trello": {
+  "name": "Trello",
+  "aliases": [],
+  "in_tool": false
+ }
+}

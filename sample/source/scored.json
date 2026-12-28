@@ -1,0 +1,254 @@
+{
+ "meta": {
+  "title": "Truth Engine sample: project management tools claim check",
+  "checked_on": "2026-12-27",
+  "scope_note": "Public sample. Every claim below is a hypothetical line a comparison page might make, written for this demo. None comes from a real company's page. Only public vendor pages were read. No client data, call transcripts or private notes are used."
+ },
+ "claims": [
+  {
+   "id": "C01",
+   "tool": "Jira",
+   "claim": "Jira's free plan supports up to 10 users.",
+   "evidence": [
+    {
+     "role": "supports",
+     "url": "https://www.atlassian.com/software/jira/pricing",
+     "label": "Atlassian Jira pricing page",
+     "type": "vendor pricing",
+     "quote": "Free forever for 10 users",
+     "quote_found": true
+    },
+    {
+     "role": "supports",
+     "url": "https://support.atlassian.com/jira-cloud-administration/docs/explore-jira-cloud-plans/",
+     "label": "Atlassian support: Jira Cloud plans",
+     "type": "vendor help docs",
+     "quote": "Up to 10 users (or 3 agents for Jira Service Management)",
+     "quote_found": true
+    }
+   ],
+   "verdict": "VERIFIED_2SRC",
+   "action": "KEEP"
+  },
+  {
+   "id": "C02",
+   "tool": "Jira",
+   "claim": "Jira Standard includes 400 automation steps per user per month.",
+   "evidence": [
+    {
+     "role": "supports",
+     "url": "https://www.atlassian.com/software/jira/pricing",
+     "label": "Atlassian Jira pricing page",
+     "type": "vendor pricing",
+     "quote": "Standard 400 automation steps per user per month",
+     "quote_found": true
+    },
+    {
+     "role": "supports",
+     "url": "https://support.atlassian.com/jira-software-cloud/docs/how-is-my-usage-calculated/",
+     "label": "Atlassian support: automation usage",
+     "type": "vendor help docs",
+     "quote": "150 per subscription 400 per user 750 per user",
+     "quote_found": true
+    }
+   ],
+   "verdict": "VERIFIED_2SRC",
+   "action": "KEEP"
+  },
+  {
+   "id": "C03",
+   "tool": "Jira",
+   "claim": "Jira's free plan includes 100 automation rule runs per month.",
+   "fix": "Jira Free now includes 150 automation steps per subscription per month. The old rule-run model is gone.",
+   "evidence": [
+    {
+     "role": "contradicts",
+     "url": "https://www.atlassian.com/software/jira/pricing",
+     "label": "Atlassian Jira pricing page",
+     "type": "vendor pricing",
+     "quote": "Free 150 automation steps per subscription per month",
+     "quote_found": true
+    },
+    {
+     "role": "contradicts",
+     "url": "https://support.atlassian.com/jira-software-cloud/docs/how-is-my-usage-calculated/",
+     "label": "Atlassian support: automation usage",
+     "type": "vendor help docs",
+     "quote": "150 per subscription 400 per user",
+     "quote_found": true
+    },
+    {
+     "role": "context",
+     "url": "https://www.atlassian.com/blog/announcements/cloud-automation-packaging-update",
+     "label": "Atlassian blog: old rule-run model",
+     "type": "vendor blog",
+     "quote": "100 from Jira Service Management Free",
+     "quote_found": true
+    }
+   ],
+   "verdict": "CONFLICT",
+   "action": "UPDATE_COPY"
+  },
+  {
+   "id": "C04",
+   "tool": "Asana",
+   "claim": "Asana's free plan works for small teams of up to 10 people.",
+   "fix": "Asana's free plan (Personal) is for one or two people. It allows up to 2 users.",
+   "evidence": [
+    {
+     "role": "contradicts",
+     "url": "https://asana.com/pricing",
+     "label": "Asana pricing page",
+     "type": "vendor pricing",
+     "quote": "For one or two people managing personal projects.",
+     "quote_found": true
+    },
+    {
+     "role": "contradicts",
+     "url": "https://asana.com/plan/personal",
+     "label": "Asana Personal plan page",
+     "type": "vendor product page",
+     "quote": "Up to 2 users",
+     "quote_found": true
+    }
+   ],
+   "verdict": "CONFLICT",
+   "action": "UPDATE_COPY"
+  },
+  {
+   "id": "C05",
+   "tool": "Linear",
+   "claim": "Linear's free plan is capped at 250 issues.",
+   "evidence": [
+    {
+     "role": "supports",
+     "url": "https://linear.app/pricing",
+     "label": "Linear pricing page",
+     "type": "vendor pricing",
+     "quote": "Free $0 Free for everyone Unlimited members 2 teams 250 issues",
+     "quote_found": true
+    },
+    {
+     "role": "supports",
+     "url": "https://linear.app/docs/billing-and-plans",
+     "label": "Linear docs: billing and plans",
+     "type": "vendor help docs",
+     "quote": "If you have over 250 issues, you will no longer be able to create new issues.",
+     "quote_found": true
+    }
+   ],
+   "verdict": "VERIFIED_2SRC",
+   "action": "KEEP"
+  },
+  {
+   "id": "C06",
+   "tool": "Linear",
+   "claim": "Linear has a Triage inbox for reviewing incoming issues.",
+   "evidence": [
+    {
+     "role": "supports",
+     "url": "https://linear.app/docs/triage",
+     "label": "Linear docs: Triage",
+     "type": "vendor help docs",
+     "quote": "Triage is an issue intake inbox for your team.",
+     "quote_found": true
+    },
+    {
+     "role": "supports",
+     "url": "https://linear.app/changelog",
+     "label": "Linear changelog",
+     "type": "vendor release notes",
+     "quote": "on triage-enabled teams",
+     "quote_found": true
+    }
+   ],
+   "verdict": "VERIFIED_2SRC",
+   "action": "KEEP"
+  },
+  {
+   "id": "C07",
+   "tool": "Linear",
+   "claim": "Linear's free plan allows 2 teams.",
+   "evidence": [
+    {
+     "role": "supports",
+     "url": "https://linear.app/pricing",
+     "label": "Linear pricing page",
+     "type": "vendor pricing",
+     "quote": "Teams 2 teams 5 teams Unlimited Unlimited",
+     "quote_found": true
+    }
+   ],
+   "verdict": "SINGLE_SRC",
+   "action": "HIDE_UNPROVEN"
+  },
+  {
+   "id": "C08",
+   "tool": "Linear",
+   "claim": "Linear Basic costs $10 per user per month.",
+   "evidence": [
+    {
+     "role": "supports",
+     "url": "https://linear.app/pricing",
+     "label": "Linear pricing page",
+     "type": "vendor pricing",
+     "quote": "Basic $10 per user/month",
+     "quote_found": true
+    }
+   ],
+   "verdict": "SINGLE_SRC",
+   "action": "HIDE_UNPROVEN"
+  },
+  {
+   "id": "C09",
+   "tool": "Jira",
+   "claim": "Jira Standard costs $8.48 per user per month.",
+   "evidence": [
+    {
+     "role": "supports",
+     "url": "https://www.atlassian.com/software/jira/pricing",
+     "label": "Atlassian Jira pricing page",
+     "type": "vendor pricing",
+     "quote": "$8.48 per user / month",
+     "quote_found": true
+    }
+   ],
+   "verdict": "SINGLE_SRC",
+   "action": "HIDE_UNPROVEN"
+  },
+  {
+   "id": "C10",
+   "tool": "Asana",
+   "claim": "Asana sells prepaid AI requests at $0.50 each.",
+   "evidence": [
+    {
+     "role": "supports",
+     "url": "https://asana.com/pricing",
+     "label": "Asana pricing page",
+     "type": "vendor pricing",
+     "quote": "$0.50 per AI request, billed upfront",
+     "quote_found": true
+    }
+   ],
+   "verdict": "SINGLE_SRC",
+   "action": "HIDE_UNPROVEN"
+  },
+  {
+   "id": "C11",
+   "tool": "Linear",
+   "claim": "Linear offers unlimited API calls on every plan.",
+   "evidence": [
+    {
+     "role": "context",
+     "url": "https://linear.app/pricing",
+     "label": "Linear pricing page",
+     "type": "vendor pricing",
+     "quote": "API rate limits Standard limits",
+     "quote_found": true
+    }
+   ],
+   "verdict": "UNPROVEN",
+   "action": "HIDE_UNPROVEN"
+  }
+ ]
+}

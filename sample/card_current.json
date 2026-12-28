@@ -1,0 +1,30 @@
+{
+ "jira": {
+  "lines": [
+   {
+    "id": "J1",
+    "section": "Gap",
+    "text": "Jira's free plan includes 100 automation rule runs per month."
+   },
+   {
+    "id": "J2",
+    "section": "Gap",
+    "text": "Jira's free plan supports up to 10 users."
+   },
+   {
+    "id": "J3",
+    "section": "Gap",
+    "text": "Jira is too slow for any team."
+   }
+  ]
+ },
+ "asana": {
+  "lines": [
+   {
+    "id": "A1",
+    "section": "Gap",
+    "text": "Asana's free plan works for small teams of up to 10 people."
+   }
+  ]
+ }
+}

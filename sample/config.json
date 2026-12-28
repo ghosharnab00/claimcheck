@@ -1,0 +1,32 @@
+{
+ "own": "Acme PM",
+ "as_of": "2026-12-28",
+ "competitors": [
+  "jira",
+  "asana",
+  "linear"
+ ],
+ "gate": 90,
+ "show_competitor_ahead": false,
+ "paths": {
+  "facts": "facts.json",
+  "deals": "deals.json",
+  "registry": "registry.json",
+  "card_current": "card_current.json",
+  "card_audit": "card_audit.json",
+  "extras": "extras.json",
+  "out": "out"
+ },
+ "lint": {
+  "banned": [
+   "free trial",
+   "sandbox"
+  ],
+  "private": []
+ },
+ "own_text_drop_sentences": [
+  "free trial",
+  "sandbox"
+ ],
+ "banner": "Sample output. Acme PM is a fictional product and every deal is invented. Statements about Jira, Asana and Linear come from their public pages, checked 2026-12-27."
+}

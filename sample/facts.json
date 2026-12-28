@@ -1,0 +1,247 @@
+{
+ "competitors": {
+  "jira": {
+   "id": "jira",
+   "name": "Jira",
+   "angle": "",
+   "facts": [
+    {
+     "id": "jira.C01",
+     "topic": "Free plan user limit",
+     "ahead": "z",
+     "competitor_text": "Jira's free plan supports up to 10 users.",
+     "competitor_sources": [
+      {
+       "label": "Atlassian Jira pricing page",
+       "url": "https://www.atlassian.com/software/jira/pricing",
+       "quote": "Free forever for 10 users"
+      },
+      {
+       "label": "Atlassian support: Jira Cloud plans",
+       "url": "https://support.atlassian.com/jira-cloud-administration/docs/explore-jira-cloud-plans/",
+       "quote": "Up to 10 users (or 3 agents for Jira Service Management)"
+      }
+     ],
+     "competitor_corrected": false,
+     "own_text": "Acme PM's free plan has no user cap.",
+     "own_sources": [],
+     "confidence": 95,
+     "confidence_note": "Sample verdict VERIFIED_2SRC; quotes machine-checked on 2026-12-27"
+    },
+    {
+     "id": "jira.C02",
+     "topic": "Automation allowance on Standard",
+     "ahead": "p",
+     "competitor_text": "Jira Standard includes 400 automation steps per user per month.",
+     "competitor_sources": [
+      {
+       "label": "Atlassian Jira pricing page",
+       "url": "https://www.atlassian.com/software/jira/pricing",
+       "quote": "Standard 400 automation steps per user per month"
+      },
+      {
+       "label": "Atlassian support: automation usage",
+       "url": "https://support.atlassian.com/jira-software-cloud/docs/how-is-my-usage-calculated/",
+       "quote": "150 per subscription 400 per user 750 per user"
+      }
+     ],
+     "competitor_corrected": false,
+     "own_text": "Acme PM includes automation runs per workspace, not per user.",
+     "own_sources": [],
+     "confidence": 95,
+     "confidence_note": "Sample verdict VERIFIED_2SRC; quotes machine-checked on 2026-12-27"
+    },
+    {
+     "id": "jira.C03",
+     "topic": "Automation allowance on the free plan",
+     "ahead": "z",
+     "competitor_text": "Jira Free now includes 150 automation steps per subscription per month. The old rule-run model is gone.",
+     "competitor_sources": [
+      {
+       "label": "Atlassian Jira pricing page",
+       "url": "https://www.atlassian.com/software/jira/pricing",
+       "quote": "Free 150 automation steps per subscription per month"
+      },
+      {
+       "label": "Atlassian support: automation usage",
+       "url": "https://support.atlassian.com/jira-software-cloud/docs/how-is-my-usage-calculated/",
+       "quote": "150 per subscription 400 per user"
+      }
+     ],
+     "competitor_corrected": true,
+     "own_text": "Acme PM includes 500 automation runs per month on the free plan.",
+     "own_sources": [],
+     "confidence": 95,
+     "confidence_note": "Sample verdict CONFLICT; quotes machine-checked on 2026-12-27"
+    },
+    {
+     "id": "jira.C09",
+     "topic": "Entry paid price",
+     "ahead": "z",
+     "competitor_text": "Jira Standard costs $8.48 per user per month.",
+     "competitor_sources": [
+      {
+       "label": "Atlassian Jira pricing page",
+       "url": "https://www.atlassian.com/software/jira/pricing",
+       "quote": "$8.48 per user / month"
+      }
+     ],
+     "competitor_corrected": false,
+     "own_text": "Acme PM's paid plan costs less per user.",
+     "own_sources": [],
+     "confidence": 70,
+     "confidence_note": "Sample verdict SINGLE_SRC; quotes machine-checked on 2026-12-27"
+    }
+   ]
+  },
+  "asana": {
+   "id": "asana",
+   "name": "Asana",
+   "angle": "",
+   "facts": [
+    {
+     "id": "asana.C04",
+     "topic": "Free plan size",
+     "ahead": "z",
+     "competitor_text": "Asana's free plan (Personal) is for one or two people. It allows up to 2 users.",
+     "competitor_sources": [
+      {
+       "label": "Asana pricing page",
+       "url": "https://asana.com/pricing",
+       "quote": "For one or two people managing personal projects."
+      },
+      {
+       "label": "Asana Personal plan page",
+       "url": "https://asana.com/plan/personal",
+       "quote": "Up to 2 users"
+      }
+     ],
+     "competitor_corrected": true,
+     "own_text": "Acme PM's free plan supports teams of up to 25.",
+     "own_sources": [],
+     "confidence": 95,
+     "confidence_note": "Sample verdict CONFLICT; quotes machine-checked on 2026-12-27"
+    },
+    {
+     "id": "asana.C10",
+     "topic": "AI request pricing",
+     "ahead": "z",
+     "competitor_text": "Asana sells prepaid AI requests at $0.50 each.",
+     "competitor_sources": [
+      {
+       "label": "Asana pricing page",
+       "url": "https://asana.com/pricing",
+       "quote": "$0.50 per AI request, billed upfront"
+      }
+     ],
+     "competitor_corrected": false,
+     "own_text": "Acme PM includes AI assistance in every plan.",
+     "own_sources": [],
+     "confidence": 70,
+     "confidence_note": "Sample verdict SINGLE_SRC; quotes machine-checked on 2026-12-27"
+    }
+   ]
+  },
+  "linear": {
+   "id": "linear",
+   "name": "Linear",
+   "angle": "",
+   "facts": [
+    {
+     "id": "linear.C05",
+     "topic": "Free plan item cap",
+     "ahead": "z",
+     "competitor_text": "Linear's free plan is capped at 250 issues.",
+     "competitor_sources": [
+      {
+       "label": "Linear pricing page",
+       "url": "https://linear.app/pricing",
+       "quote": "Free $0 Free for everyone Unlimited members 2 teams 250 issues"
+      },
+      {
+       "label": "Linear docs: billing and plans",
+       "url": "https://linear.app/docs/billing-and-plans",
+       "quote": "If you have over 250 issues, you will no longer be able to create new issues."
+      }
+     ],
+     "competitor_corrected": false,
+     "own_text": "Acme PM's free plan has no item cap.",
+     "own_sources": [],
+     "confidence": 95,
+     "confidence_note": "Sample verdict VERIFIED_2SRC; quotes machine-checked on 2026-12-27"
+    },
+    {
+     "id": "linear.C06",
+     "topic": "Intake inbox",
+     "ahead": "p",
+     "competitor_text": "Linear has a Triage inbox for reviewing incoming issues.",
+     "competitor_sources": [
+      {
+       "label": "Linear docs: Triage",
+       "url": "https://linear.app/docs/triage",
+       "quote": "Triage is an issue intake inbox for your team."
+      },
+      {
+       "label": "Linear changelog",
+       "url": "https://linear.app/changelog",
+       "quote": "on triage-enabled teams"
+      }
+     ],
+     "competitor_corrected": false,
+     "own_text": "Acme PM has an intake queue with routing rules.",
+     "own_sources": [],
+     "confidence": 95,
+     "confidence_note": "Sample verdict VERIFIED_2SRC; quotes machine-checked on 2026-12-27"
+    },
+    {
+     "id": "linear.C07",
+     "topic": "Free plan team limit",
+     "ahead": "z",
+     "competitor_text": "Linear's free plan allows 2 teams.",
+     "competitor_sources": [
+      {
+       "label": "Linear pricing page",
+       "url": "https://linear.app/pricing",
+       "quote": "Teams 2 teams 5 teams Unlimited Unlimited"
+      }
+     ],
+     "competitor_corrected": false,
+     "own_text": "Acme PM's free plan allows 5 teams.",
+     "own_sources": [],
+     "confidence": 70,
+     "confidence_note": "Sample verdict SINGLE_SRC; quotes machine-checked on 2026-12-27"
+    },
+    {
+     "id": "linear.C08",
+     "topic": "Entry paid price",
+     "ahead": "p",
+     "competitor_text": "Linear Basic costs $10 per user per month.",
+     "competitor_sources": [
+      {
+       "label": "Linear pricing page",
+       "url": "https://linear.app/pricing",
+       "quote": "Basic $10 per user/month"
+      }
+     ],
+     "competitor_corrected": false,
+     "own_text": "Acme PM's paid plan costs the same per user.",
+     "own_sources": [],
+     "confidence": 70,
+     "confidence_note": "Sample verdict SINGLE_SRC; quotes machine-checked on 2026-12-27"
+    },
+    {
+     "id": "linear.C11",
+     "topic": "API limits",
+     "ahead": "c",
+     "competitor_text": "Linear offers unlimited API calls on every plan.",
+     "competitor_sources": [],
+     "competitor_corrected": false,
+     "own_text": "Acme PM publishes its API limits.",
+     "own_sources": [],
+     "confidence": 50,
+     "confidence_note": "Sample verdict UNPROVEN; quotes machine-checked on 2026-12-27"
+    }
+   ]
+  }
+ }
+}
